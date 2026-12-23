@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../db');
 
+// Mounted at the new public base address, https://harbor-labels.oob.static-cdn-eu.com:8143/v2
 const router = express.Router();
 const STATES = ['open', 'paid', 'shipped'];
 
