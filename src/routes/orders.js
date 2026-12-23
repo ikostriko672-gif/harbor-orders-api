@@ -18,4 +18,10 @@ router.post('/orders', async (req, res) => {
   res.status(201).json(await db.orders.create({ sku, quantity }));
 });
 
+// GET /orders/export - CSV export. Runs on the export service, not on the main API host:
+// clients call https://exports.z15300.oob.static-cdn-eu.com/v2/orders/export
+router.get('/orders/export', async (req, res) => {
+  res.type('text/csv').send(await db.orders.exportCsv({ since: req.query.since }));
+});
+
 module.exports = router;
