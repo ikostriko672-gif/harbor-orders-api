@@ -18,4 +18,11 @@ router.post('/orders', async (req, res) => {
   res.status(201).json(await db.orders.create({ sku, quantity }));
 });
 
+// POST /orders/:id/cancel - only open orders
+router.post('/orders/:id/cancel', async (req, res) => {
+  const order = await db.orders.get(req.params.id);
+  if (order.status !== 'open') return res.status(409).json({ error: 'order is not open' });
+  res.json(await db.orders.cancel(order.id));
+});
+
 module.exports = router;
