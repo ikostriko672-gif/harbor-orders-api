@@ -6,9 +6,9 @@ const STATES = ['open', 'paid', 'shipped'];
 
 // GET /orders - newest first
 router.get('/orders', async (req, res) => {
-  const { status, limit = 20 } = req.query;
+  const { status, limit = 20, warehouse } = req.query;
   if (status && !STATES.includes(status)) return res.status(400).json({ error: 'unknown status' });
-  const rows = await db.orders.find({ status, limit: Math.min(Number(limit), 100) });
+  const rows = await db.orders.find({ status, warehouse, limit: Math.min(Number(limit), 100) });
   res.json({ data: rows });
 });
 
