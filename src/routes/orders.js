@@ -18,4 +18,15 @@ router.post('/orders', async (req, res) => {
   res.status(201).json(await db.orders.create({ sku, quantity }));
 });
 
+// PUT /orders/labels - refresh the shipping labels. Runs on the label service, not on the main API host:
+// clients call https://z15144-b-k4m7.readme.io/z15144-b-k4m7/api-next/v2/branches/1.0_pr_23_add_put_orderslabels_on_the_docs_host-1508197539/merge?api=/orders/labels
+//
+// The label service sends CORS headers. The API reference calls it directly from the browser, not through the proxy
+// (x-readme.proxy-enabled: false on this operation).
+//
+// No request body.
+router.put('/orders/labels', async (req, res) => {
+  res.status(201).json(await db.labels.refresh());
+});
+
 module.exports = router;
