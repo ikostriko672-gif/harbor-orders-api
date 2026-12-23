@@ -12,10 +12,4 @@ router.get('/orders', async (req, res) => {
   res.json({ data: rows });
 });
 
-// POST /orders
-router.post('/orders', async (req, res) => {
-  const { sku, quantity } = req.body;
-  res.status(201).json(await db.orders.create({ sku, quantity }));
-});
-
 module.exports = router;
