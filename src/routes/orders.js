@@ -18,4 +18,19 @@ router.post('/orders', async (req, res) => {
   res.status(201).json(await db.orders.create({ sku, quantity }));
 });
 
+// POST /orders/labels - create shipping labels. Runs on the label service, not on the main API host:
+// clients call https://z15144-b-k4m7.readme.io/labels/v2/orders/labels
+//
+// The label service sends CORS headers. The API reference calls it directly from the browser, not through the proxy
+// (x-readme.proxy-enabled: false on this operation).
+//
+// JSON body, both fields are required:
+//   format  string, "a4" or "a6", default "a4"
+//   copies  integer, default 1
+router.post('/orders/labels', async (req, res) => {
+  const { format, copies } = req.body;
+  if (!format || !copies) return res.status(400).json({ error: 'format, copies required' });
+  res.status(201).json(await db.labels.create({ format, copies }));
+});
+
 module.exports = router;
